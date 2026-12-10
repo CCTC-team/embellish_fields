@@ -40,7 +40,7 @@ on:
         required: false
         default: ""
       em_version:
-        description: "Module version, vX.Y.Z — sets the module dir and the Pages folder (blank = v1.1.2)"
+        description: "Module version, vX.Y.Z — sets the module dir and the Pages folder (blank = v1.1.3)"
         required: false
         default: ""
       redcap_version:
@@ -64,11 +64,11 @@ env:
   REGISTRY: ghcr.io
   EM_NAME: "embellish_fields"
   # inputs.* is empty on push, so the literal after || is the pinned default.
-  EM_VERSION: ${{ inputs.em_version || 'v1.1.2' }}
+  EM_VERSION: ${{ inputs.em_version || 'v1.1.3' }}
   # Module directory name REDCap discovers it by (<prefix>_v<version>). Also the
   # runner's EM_MODULE: it copies this dir's automated_tests out of the container
   # and runs only its E.123.* specs.
-  EM_MODULE: embellish_fields_${{ inputs.em_version || 'v1.1.2' }}
+  EM_MODULE: embellish_fields_${{ inputs.em_version || 'v1.1.3' }}
   REDCAP_CONTAINER: CCTC_REDCap_Docker
   # REDCap version under test. Pinned (not :latest) so a REDCap bump in
   # CCTC_REDCap_Docker is an explicit change here; keep in step with the runner.
